@@ -16,23 +16,23 @@ library(DAtest); library(readr); library(ANCOMBC);
 library(tidyr)
 
 #### source some functions ####
-source("~/Documents/Research/Projects/USDA_NIFA_AMR/Pooling Pilot/16S Pooling/change16STaxaNames.R")
-source("~/Documents/Research/Projects/USDA_NIFA_AMR/Pooling Pilot/16S Pooling/w_unifrac.R")
-source("~/Documents/Research/Projects/USDA_NIFA_AMR/Pooling Pilot/16S Pooling/g_unifrac.R")
-source("~/Documents/Research/Projects/USDA_NIFA_AMR/Pooling Pilot/16S Pooling/uw_unifrac.R")
-source("~/Documents/Grad School/Course Work/Bioinformatics/MergeLowAbund.R")
-source("~/Documents/Grad School/Course Work/Bioinformatics/removeNARows.R")
+source("~/Documents/Research/Projects/USDA_NIFA_AMR/Metaphylaxis_NGSqPCR/Supplemental Scripts/change16STaxaNames.R")
+source("~/Documents/Research/Projects/USDA_NIFA_AMR/Metaphylaxis_NGSqPCR/Supplemental Scripts/w_unifrac.R")
+source("~/Documents/Research/Projects/USDA_NIFA_AMR/Metaphylaxis_NGSqPCR/Supplemental Scripts/g_unifrac.R")
+source("~/Documents/Research/Projects/USDA_NIFA_AMR/Metaphylaxis_NGSqPCR/Supplemental Scripts/uw_unifrac.R")
+source("~/Documents/Research/Projects/USDA_NIFA_AMR/Metaphylaxis_NGSqPCR/Supplemental Scripts/MergeLowAbund.R")
+source("~/Documents/Research/Projects/USDA_NIFA_AMR/Metaphylaxis_NGSqPCR/Supplemental Scripts/removeNARows.R")
 
 ####Import Data####
 #16S#
-qiimedata <- import_biom("~/Documents/Research/Projects/USDA_NIFA_AMR/Sequencing/16S/table-with-taxonomy.biom","~/Documents/Research/Projects/USDA_NIFA_AMR/Sequencing/16S/tree.nwk","~/Documents/Research/Projects/USDA_NIFA_AMR/Sequencing/16S/dna-sequences.fasta")
+qiimedata <- import_biom("DATA/16S/table-with-taxonomy.biom","DATA/16S/tree.nwk","DATA/16S/dna-sequences.fasta")
 qiimedata # 181978 taxa and 313 samples; this includes individuals used in another project
 sample_names(qiimedata)
-write.csv(sample_names(qiimedata),"samplenamesformetadata.csv")
-write.csv(sort(sample_sums(qiimedata)),"readcountsall.csv")
+write.csv(sample_names(qiimedata),"Results/Utility/samplenamesformetadata.csv")
+write.csv(sort(sample_sums(qiimedata)),"Results/Utility/readcountsall.csv")
 
 #metadata
-map_file <- import_qiime_sample_data("~/Documents/Research/Projects/USDA_NIFA_AMR/Sequencing/16S/metadata_16S.txt")
+map_file <- import_qiime_sample_data("DATA/16S/metadata_16S.txt")
 
 # combining data with metadata
 data_16S <- merge_phyloseq(qiimedata, map_file)
@@ -43,19 +43,31 @@ sample_names(data_16S) <- sample_data(data_16S)$ID
 sample_names(data_16S)
 
 #AMR_TE#
-te_ps <- import_biom("~/Documents/Research/Projects/USDA_NIFA_AMR/Sequencing/TE/SNPconfirmed_AMR_analytic_matrix_phyloseq.biom")
-sample_names(te_ps)
-write.csv(sample_names(te_ps),"samplenamesformetadata_allTE.csv")
+amr_ps <- import_biom("DATA/AMR/SNPconfirmed_AMR_analytic_matrix_phyloseq.biom")
+amr_ps_qcgf <- import_biom("DATA/AMR/SNPconfirmed_AMR_0.1gf_0.5qc_analytic_matrix_phyloseq.biom")
+sample_names(amr_ps)
+sample_names(amr_ps_qcgf)
+write.csv(sample_names(amr_ps),"Results/Utility/samplenamesformetadata_allTE.csv")
+write.csv(sample_names(amr_ps_qcgf),"Results/Utility/samplenamesformetadata_AMRqcgf.csv")
 
 #metadata
-te_mapfile <- import_qiime_sample_data("TE_metadata.txt")
+te_mapfile <- import_qiime_sample_data("DATA/TE_metadata.txt")
 
-data_te <- merge_phyloseq(te_ps, te_mapfile)
-data_te #106 samples and 264 taxa...too many, individuals included
-sample_data(data_te)
-sample_names(data_te) <- sample_data(data_te)$ID
-data_te <- subset_samples(data_te, Type=="Sample")
-data_te <- prune_taxa(taxa_sums(data_te)>0, data_te) #82 samples and 257 taxa, better
+data_AMR <- merge_phyloseq(amr_ps, te_mapfile)
+data_AMR #264 taxa and 106 samples
+data_AMR_qcgf <- merge_phyloseq(amr_ps_qcgf,te_mapfile) 
+data_AMR_qcgf #2094 taxa and 106 samples
+
+sample_data(data_AMR)
+sample_names(data_AMR) <- sample_data(data_AMR)$ID
+data_AMR <- subset_samples(data_AMR, Type=="Sample")
+data_AMR <- prune_taxa(taxa_sums(data_AMR)>0, data_AMR) #82 samples and 257 taxa, better
+
+sample_data(data_AMR_qcgf)
+sample_names(data_AMR_qcgf) <- sample_data(data_AMR_qcgf)$ID
+data_AMR_qcgf <- subset_samples(data_AMR_qcgf,Type=="Sample")
+data_AMR_qcgf <- prune_taxa(taxa_sums(data_AMR_qcgf)>0,data_AMR_qcgf) #82 samples and 1823 taxa
+
 
 #MH_TE#
 #mh_ps <- import_biom("~/Documents/Research/Projects/USDA_NIFA_AMR/Sequencing/CombinedTE16S/MH_TE/MH_strain_matrix.biom")
