@@ -3,6 +3,4 @@
 .RData
 .Ruserdata
 .DS_Store
-./16S/.RData
-./CombinedTE16S/MSUSDA_Sequencing_AMR-16S/.RDataTmp
-./.git/objects/95/155d7380f70e1421cd9e9726a09a4e7d826815
+.RDataTmp
