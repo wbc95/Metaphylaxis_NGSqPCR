@@ -68,8 +68,8 @@ sample_names(data_AMR_qcgf) <- sample_data(data_AMR_qcgf)$ID
 data_AMR_qcgf <- subset_samples(data_AMR_qcgf,Type=="Sample")
 data_AMR_qcgf <- prune_taxa(taxa_sums(data_AMR_qcgf)>0,data_AMR_qcgf) #82 samples and 1823 taxa
 
-
-#MH_TE#
+####This was previously used when we were defining things by strains from NCBI submissions####
+#MH_TE 
 #mh_ps <- import_biom("~/Documents/Research/Projects/USDA_NIFA_AMR/Sequencing/CombinedTE16S/MH_TE/MH_strain_matrix.biom")
 #sample_names(mh_ps)
 #write.csv(sample_names(te_ps),"samplenamesformetadata_allTE.csv")
@@ -88,10 +88,10 @@ data_AMR_qcgf <- prune_taxa(taxa_sums(data_AMR_qcgf)>0,data_AMR_qcgf) #82 sample
 #### Mh++ load msweep data ####
 
 # Read in metadata
-mh_TE_map <- read.csv("~/Documents/Research/Projects/USDA_NIFA_AMR/Sequencing/DATA/TE_metadata.csv", header = T, row.names = 1)
+mh_TE_map <- read.csv("DATA/TE_metadata.csv", header = T, row.names = 1)
 
 # Read in count matrix
-mh_TE_otu.df <- read.csv("~/Documents/Research/Projects/USDA_NIFA_AMR/Sequencing/CombinedTE16S/MH_TE/mSweep_results_count_matrix.csv", header = T, row.names = 1, quote = "")
+mh_TE_otu.df <- read.csv("DATA/MH/mSweep_results_count_matrix.csv", header = T, row.names = 1, quote = "")
 # Remove scientific notation by formatting the matrix with sprintf to control the number of decimal places
 mh_TE_otu_clean <- apply(mh_TE_otu.df, 2, function(x) as.numeric(sprintf("%.3f", x)))
 
@@ -99,6 +99,7 @@ row.names(mh_TE_otu_clean) <- row.names(mh_TE_otu.df)
 mh_TE_otu <- otu_table(mh_TE_otu_clean, taxa_are_rows = T)
 
 sample_names(mh_TE_otu)
+
 mh_TE_map
 
 # Make PS object
