@@ -167,7 +167,6 @@ median(sample_sums(data_16S)) # 913869
 sort(sample_sums(data_16S)) # 883 (control), 1274(control), 13022(control), 69343(first sample), 172129 .... going to cutoff at 100K
 write.csv(sort(sample_sums(data_16S)),"Results/16S/readcounts.csv")
 
-View(sample_data(data_te))
 
 data_16S <- prune_samples(sample_sums(data_16S) > 100000, data_16S)
 data_16S # left with 81 samples
@@ -186,38 +185,34 @@ data_kingdom <- tax_glom(data_16S, taxrank = "Kingdom", NArm = F)
 kingdommelt <- psmelt(data_kingdom)
 unique(kingdommelt$Kingdom) #"Bacteria"   "Unassigned" "Archaea", good
 
-write.csv(sort(sample_sums(data_16S)),"trimmedASVcounts.csv")
+write.csv(sort(sample_sums(data_16S)),"Results/16S/trimmed100Kreadcounts.csv")
 
 ##AMR-TE##
-data_te
-rank_names(data_te) # "Rank1" - "Rank6" not ideal, lets change em
-colnames(tax_table(data_te)) <- c("Type","Class","Mechanism","Group","Gene","SNP")
-rank_names(data_te) # beauty, now they are named properly
-head(tax_table(data_te))
+data_AMR
+rank_names(data_AMR) # "Rank1" - "Rank6" not ideal, lets change em
+colnames(tax_table(data_AMR)) <- c("Type","Class","Mechanism","Group","Gene","SNP")
+rank_names(data_AMR) # beauty, now they are named properly
+head(tax_table(data_AMR))
 
 # some QC checks
-min(sample_sums(data_te)) # 14
-max(sample_sums(data_te)) # 25237
-mean(sample_sums(data_te)) #4580.768
-median(sample_sums(data_te)) #2224.5
-sort(sample_sums(data_te)) # Trim at 1000 lose 19, trim at 750 12,trim at 500 lose 7, total of 82 samples; doing 500 for now
-write.csv(sort(sample_sums(data_te)),"AMR_counts.csv")
+data_AMR <- subset_samples(data_AMR,Type=="Sample")
+min(sample_sums(data_AMR)) # 14
+max(sample_sums(data_AMR)) # 25237
+mean(sample_sums(data_AMR)) #4187
+median(sample_sums(data_AMR)) #2224 
+sort(sample_sums(data_AMR)) # Trim at 1000 lose 19, trim at 750 12,trim at 500 lose 7, total of 82 samples; doing 500 for now
+write.csv(sort(sample_sums(data_AMR)),"Results/TE/AMR_counts.csv")
 
 
 
-data_amr <- prune_samples(sample_sums(data_te)>500,data_te)
-median(sample_sums(data_amr)) #2373
-mean(sample_sums(data_amr)) #4982
-sort(sample_sums(data_amr)) #502 minimum
+data_AMR_500 <- prune_samples(sample_sums(data_AMR)>500,data_AMR)
+median(sample_sums(data_AMR_500)) #2373
+mean(sample_sums(data_AMR_500)) #4982
+sort(sample_sums(data_AMR_500)) #502 minimum
 
 ##MH-TE##
-data_mh
-rank_names(data_mh) # "Rank1" - "Rank6" not ideal, lets change em
-colnames(tax_table(data_mh)) <- c("Species","Strain","Species|Strain")
-rank_names(data_mh) # beauty, now they are named properly
-head(tax_table(data_mh))
-
-str(sample_data(data_mh))
+mh_TE_GSV.ps
+str(sample_data(mh_TE_GSV.ps))
 
 # some QC checks
 min(sample_sums(data_mh)) # 2181216
