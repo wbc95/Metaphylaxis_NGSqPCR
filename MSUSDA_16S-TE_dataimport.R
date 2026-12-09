@@ -165,7 +165,7 @@ max(sample_sums(data_16S)) # 3858740
 mean(sample_sums(data_16S)) # 965783.5
 median(sample_sums(data_16S)) # 913869 
 sort(sample_sums(data_16S)) # 883 (control), 1274(control), 13022(control), 69343(first sample), 172129 .... going to cutoff at 100K
-write.csv(sort(sample_sums(data_16S)),"readcounts.csv")
+write.csv(sort(sample_sums(data_16S)),"Results/16S/readcounts.csv")
 
 View(sample_data(data_te))
 
