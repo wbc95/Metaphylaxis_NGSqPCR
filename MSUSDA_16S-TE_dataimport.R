@@ -194,6 +194,12 @@ colnames(tax_table(data_AMR)) <- c("Type","Class","Mechanism","Group","Gene","SN
 rank_names(data_AMR) # beauty, now they are named properly
 head(tax_table(data_AMR))
 
+data_AMR_qcgf
+rank_names(data_AMR_qcgf)
+colnames(tax_table(data_AMR_qcgf)) <- c("Type","Class","Mechanism","Group","Gene","SNP")
+rank_names(data_AMR_qcgf)
+head(tax_table(data_AMR_qcgf))
+
 # some QC checks
 data_AMR <- subset_samples(data_AMR,Type=="Sample")
 min(sample_sums(data_AMR)) # 14
@@ -203,7 +209,12 @@ median(sample_sums(data_AMR)) #2224
 sort(sample_sums(data_AMR)) # Trim at 1000 lose 19, trim at 750 12,trim at 500 lose 7, total of 82 samples; doing 500 for now
 write.csv(sort(sample_sums(data_AMR)),"Results/TE/AMR_counts.csv")
 
-
+data_AMR_qcgf <- subset_samples(data_AMR_qcgf,Type=="Sample")
+min(sample_sums(data_AMR_qcgf)) #3910
+max(sample_sums(data_AMR_qcgf)) #3300701
+mean(sample_sums(data_AMR_qcgf)) #212687.3
+median(sample_sums(data_AMR_qcgf)) #71056.5
+sort(sample_sums(data_AMR_qcgf)) #3910, 6089, 7133, 8242, 8401, 11303
 
 data_AMR_500 <- prune_samples(sample_sums(data_AMR)>500,data_AMR)
 median(sample_sums(data_AMR_500)) #2373
